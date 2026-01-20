@@ -1,0 +1,79 @@
+<?php
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+/** @var HeroiconsOutline $heroicons */
+
+$heroicons = $viewModels->require(\Hyva\Theme\ViewModel\HeroiconsSolid::class);
+?>
+
+<div x-data="returnLabelComponent()" class="space-y-6">
+    <button
+        type="button"
+        class="btn btn-primary w-full"
+        @click.prevent="printPageContent(`${printReturnLabelLink}`)"
+    >
+        <?= $escaper->escapeHtml(__('Print Return Label')) ?>
+    </button>
+</div>
+
+<script>
+    function returnLabelComponent() {
+        return {
+            printReturnLabelLink: "<?= $block->getUrl('dhllabels/return/labelpdf')?>",
+            loading: false,
+            printPageContent(url) {
+                this.enableLoader();
+                const iframeId = 'returnlabel-print-iframe';
+
+                const existing = document.getElementById(iframeId);
+                if (existing) {
+                    existing.remove();
+                }
+
+                const iframe = document.createElement('iframe');
+                iframe.id = iframeId;
+                iframe.style.position = 'fixed';
+                iframe.style.right = '0';
+                iframe.style.bottom = '0';
+                iframe.style.width = '0';
+                iframe.style.height = '0';
+                iframe.style.border = 'none';
+                iframe.src = url;
+
+                document.body.appendChild(iframe);
+
+                iframe.onload = () => {
+                    try {
+                        iframe.contentWindow.print();
+                    } catch (e) {
+                        console.error('Print error:', e);
+                    } finally {
+                        this.disableLoader();
+                    }
+                };
+
+                iframe.onerror = () => {
+                    console.error('Error loading PDF iframe');
+                    this.disableLoader();
+                };
+            },
+            enableLoader() {
+                this.loading = true;
+                document.body.classList.add('overflow-hidden');
+                document.body.insertAdjacentHTML('beforeend', '<div id="globalLoader" class="fixed inset-0 bg-white bg-opacity-75 z-50 flex items-center justify-center"><span class="text-xl"><?=__("Please wait...")?></span></div>');
+            },
+            disableLoader() {
+                this.loading = false;
+                document.body.classList.remove('overflow-hidden');
+                document.getElementById('globalLoader')?.remove();
+            }
+        }
+    }
+</script>

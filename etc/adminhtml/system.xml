@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="greygsm" translate="label" sortOrder="999">
+            <label>greygsm</label>
+        </tab>
+        <section id="dhl_labels" translate="label" sortOrder="900" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>DHL Labels</label>
+            <tab>greygsm</tab>
+            <resource>Greygsm_DhlLabels::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General Settings</label>
+
+                <field id="enable_module" translate="label comment" type="select" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable DHL Labels</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Enable or disable DHL Labels module</comment>
+                </field>
+
+                <field id="sandbox_mode" translate="label comment" type="select" sortOrder="6" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Use Sandbox Mode</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Enable sandbox environment (test credentials)</comment>
+                </field>
+            </group>
+
+            <group id="sandbox_credentials" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Sandbox API Credentials</label>
+
+                <field id="sandbox_api_base_url" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sandbox API Base URL</label>
+                    <comment>https://api-sandbox.dhl.com/</comment>
+                    <depends>
+                        <field id="sandbox_mode">1</field>
+                    </depends>
+                </field>
+
+                <field id="sandbox_client_id" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Client ID (API Key)</label>
+                    <comment>OAuth Client ID for sandbox</comment>
+                </field>
+
+                <field id="sandbox_client_secret" translate="label comment" type="password" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Client Secret (API Secret)</label>
+                    <comment>OAuth Client Secret for sandbox</comment>
+                </field>
+
+                <field id="sandbox_api_user" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sandbox API User</label>
+                    <comment>user-valid</comment>
+                    <depends>
+                        <field id="sandbox_mode">1</field>
+                    </depends>
+                </field>
+
+                <field id="sandbox_api_password" translate="label comment" type="password" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sandbox API Password</label>
+                    <comment>SandboxPasswort0101!</comment>
+                    <depends>
+                        <field id="sandbox_mode">1</field>
+                    </depends>
+                </field>
+            </group>
+
+            <group id="production_credentials" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Production API Credentials</label>
+
+                <field id="production_api_base_url" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Production API Base URL</label>
+                    <comment>https://api-eu.dhl.com/</comment>
+                    <depends>
+                        <field id="sandbox_mode">0</field>
+                    </depends>
+                </field>
+
+                <field id="production_client_id" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Client ID (API Key)</label>
+                    <comment>OAuth Client ID for production</comment>
+                </field>
+
+                <field id="production_client_secret" translate="label comment" type="password" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Client Secret (API Secret)</label>
+                    <comment>OAuth Client Secret for production</comment>
+                </field>
+
+                <field id="production_api_user" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Production API User</label>
+                    <comment>user-valid</comment>
+                    <depends>
+                        <field id="sandbox_mode">0</field>
+                    </depends>
+                </field>
+
+                <field id="production_api_password" translate="label comment" type="password" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Production API Password</label>
+                    <comment>SandboxPasswort2023!</comment>
+                    <depends>
+                        <field id="sandbox_mode">0</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

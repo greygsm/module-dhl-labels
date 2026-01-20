@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <dhl_labels>
+            <general>
+                <enable_module>1</enable_module>
+                <sandbox_mode>1</sandbox_mode>
+            </general>
+            <sandbox_credentials>
+                <sandbox_api_base_url>https://api-sandbox.dhl.com/</sandbox_api_base_url>
+                <sandbox_api_user>user-valid</sandbox_api_user>
+                <sandbox_api_password></sandbox_api_password>
+            </sandbox_credentials>
+            <production_credentials>
+                <production_api_base_url>https://api-eu.dhl.com/</production_api_base_url>
+            </production_credentials>
+        </dhl_labels>
+    </default>
+</config>
